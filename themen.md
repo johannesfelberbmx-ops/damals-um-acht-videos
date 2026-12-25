@@ -1,0 +1,25 @@
+# Offene Themen (oberstes zuerst, Erledigtes streichen)
+- Berlin 1989: Tag des Mauerfalls (9. November)
+- Southampton 1912: Abfahrt der Titanic (10. April)
+- Cape Kennedy 1969: Start zum Mond (16. Juli)
+- London 1666: der Große Brand (2. September)
+- Paris 1789: Sturm auf die Bastille (14. Juli)
+- Karibik 1492: Land in Sicht für Kolumbus (12. Oktober)
+- Gizeh um 2560 v. Chr.: Bau der Großen Pyramide
+- Rom 44 v. Chr.: die Iden des März
+- Lakehurst 1937: die Landung der Hindenburg (6. Mai)
+- San Francisco 1906: das Erdbeben (18. April)
+- Kitty Hawk 1903: der erste Motorflug (17. Dezember)
+- Lissabon 1755: das Erdbeben (1. November)
+- Tenochtitlan 1519: Ankunft der Spanier (8. November)
+- Waterloo 1815 (18. Juni)
+- Boston 1773: die Tea Party (16. Dezember)
+- Südpol 1911: Amundsen am Ziel (14. Dezember)
+- Wien 1913: ein Morgen in der Kaiserstadt
+- Konstantinopel 1453: der letzte Morgen (29. Mai)
+- Tal der Könige 1922: Carter findet die Treppe (4. November)
+- Paris 1889: Eröffnung des Eiffelturms
+- Worms 1521: Luther vor dem Kaiser (18. April)
+- Krakatau 1883: der lauteste Knall (27. August)
+- Venedig 1348: die Pest ist da
+- Mount Everest 1953: Gipfeltag (29. Mai)
