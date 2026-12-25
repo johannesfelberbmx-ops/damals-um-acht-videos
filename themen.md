@@ -1,5 +1,4 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
-- Berlin 1989: Tag des Mauerfalls (9. November)
 - Southampton 1912: Abfahrt der Titanic (10. April)
 - Cape Kennedy 1969: Start zum Mond (16. Juli)
 - London 1666: der Große Brand (2. September)
