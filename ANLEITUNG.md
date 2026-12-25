@@ -30,4 +30,5 @@ Deutsche Geschichts-Shorts (1080x1920, höchstens 59 s). Jede Folge beginnt um 8
 - `youtube_upload_video`: `video_url` = `https://raw.githubusercontent.com/johannesfelberbmx-ops/damals-um-acht-videos/main/videos/NAME-JAHR.mp4` (vorher prüfen, dass der Link die ganze Datei liefert), `privacy_status` private, `publish_at` = nächster freier Tag um 08:00 Uhr Wiener Zeit (Winter +01:00, Sommer +02:00), `category_id` 27, `made_for_kids` false.
 - Titel unter 70 Zeichen, Muster „Ort Jahr: Du wachst … auf“. Beschreibung: 2 bis 3 Sätze, Frage an die Zuschauer, die Zeile „Bilder und Stimme sind mit KI erstellt.“, 3 Hashtags mit #Shorts.
 - Genau EIN Video je Lauf. Schlägt der Upload mit unklarem Ergebnis fehl, zuerst `get_action_history` prüfen, nie blind wiederholen.
-- `plan.json` erst nach geglücktem Upload mit `video_id` und `publish_at` ergänzen und pushen.
+- Grenze: Im kostenlosen Windsor-Tarif geht nur 1 Upload pro Tag, der Zähler springt um Mitternacht Pazifikzeit zurück (9 Uhr in Wien). Die Meldung „daily YouTube upload limit“ ist kein Fehler: Folge bleibt auf `bereit` und kommt beim nächsten Lauf dran.
+- `plan.json`: fertige Folgen zuerst mit `status` „bereit“, Titel, Beschreibung, Tags und Quellen eintragen. Nach geglücktem Upload `status` „hochgeladen“, `video_id` und `publish_at` setzen. Jede Änderung pushen.

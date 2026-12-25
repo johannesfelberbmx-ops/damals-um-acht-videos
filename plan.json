@@ -1,3 +1,36 @@
 [
- {"folge":"wien_1683","titel":"Wien 1683: Du wachst mitten in der Belagerung auf","video_id":"hNy3485XdxE","publish_at":"2026-12-25T13:02:00+01:00","quellen":["germanhistorydocs.org","habsburger.net"]}
+ {
+  "folge": "wien_1683",
+  "titel": "Wien 1683: Du wachst mitten in der Belagerung auf",
+  "video_id": "hNy3485XdxE",
+  "publish_at": "2026-12-25T13:02:00+01:00",
+  "quellen": [
+   "germanhistorydocs.org",
+   "habsburger.net"
+  ],
+  "status": "hochgeladen"
+ },
+ {
+  "folge": "pompeji_79",
+  "status": "bereit",
+  "titel": "Pompeji 79 n. Chr.: Du wachst am Tag des Vulkanausbruchs auf",
+  "beschreibung": "8 Uhr früh in Pompeji. Die Bäckereien öffnen, die Erde bebt ein wenig, und niemand ahnt, was der Vesuv in fünf Stunden tun wird. Wärst du geflohen oder geblieben? Schreib es in die Kommentare!\n\nBilder und Stimme sind mit KI erstellt.\n\n#Geschichte #Pompeji #Shorts",
+  "tags": [
+   "Geschichte",
+   "Pompeji",
+   "Vesuv",
+   "Vulkanausbruch",
+   "Römer",
+   "Antike",
+   "Damals um Acht"
+  ],
+  "video_id": null,
+  "publish_at": null,
+  "quellen": [
+   "worldhistory.org (Einwohner 10.000 bis 12.000)",
+   "jpost.com / Journal of the Geological Society (13 Uhr, 34 km)",
+   "archive.blogs.harvard.edu",
+   "wissenschaft.de"
+  ]
+ }
 ]
