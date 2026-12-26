@@ -1,5 +1,4 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
-- Southampton 1912: Abfahrt der Titanic (10. April)
 - Cape Kennedy 1969: Start zum Mond (16. Juli)
 - London 1666: der Große Brand (2. September)
 - Paris 1789: Sturm auf die Bastille (14. Juli)
