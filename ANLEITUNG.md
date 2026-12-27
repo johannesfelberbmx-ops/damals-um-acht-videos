@@ -10,7 +10,7 @@ Deutsche Geschichts-Shorts (1080x1920, höchstens 59 s). Jede Folge beginnt um 8
 5. `python3 kit/engine.py folgen/NAME_JAHR.py stills`, den Kontaktbogen ANSEHEN und Fehler beheben: Motive erkennbar, nichts abgeschnitten, Text lesbar, Figuren heben sich ab.
 6. `python3 kit/engine.py folgen/NAME_JAHR.py all`. Dauert etwa 5 Minuten. Ausgabe der Sprachprüfung lesen: steht dort UNDEUTLICH, den Satz umformulieren oder lautnah schreiben (Bildtext bleibt richtig) und neu starten. Danach den Kontaktbogen noch einmal ansehen.
 7. Folge, Video und `plan.json` committen und nach `main` pushen.
-8. Hochladen und Sendezeit setzen (siehe unten).
+8. Hochladen (siehe unten).
 
 ## Aufbau einer Folge
 - 8 bis 10 Szenen. Szene 1: „Du wachst in X auf. / Es ist acht Uhr früh. / Das Jahr: …“ mit einem Fensterblick, der zur Zeit passt. Danach Lage, Spannung, Wendepunkt, Ausgang. Der Abspann kommt automatisch.
@@ -27,7 +27,7 @@ Deutsche Geschichts-Shorts (1080x1920, höchstens 59 s). Jede Folge beginnt um 8
 
 ## Hochladen (Windsor.ai for Social Media, YouTube)
 - Vorher `get_data` mit `channel_id`, `channel_title`: Die Kanal-ID MUSS `UCRiFg9B_gUwtG8FrnMg5wcA` sein („Damals um Acht“). Sonst nicht hochladen, sondern melden.
-- `youtube_upload_video`: `video_url` = `https://raw.githubusercontent.com/johannesfelberbmx-ops/damals-um-acht-videos/main/videos/NAME-JAHR.mp4` (vorher prüfen, dass der Link die ganze Datei liefert), `privacy_status` private, `publish_at` = nächster freier Tag um 08:00 Uhr Wiener Zeit (Winter +01:00, Sommer +02:00), `category_id` 27, `made_for_kids` false.
+- `youtube_upload_video`: `video_url` = `https://raw.githubusercontent.com/johannesfelberbmx-ops/damals-um-acht-videos/main/videos/NAME-JAHR.mp4` (vorher prüfen, dass der Link die ganze Datei liefert), `privacy_status` public, ohne `publish_at` (sofort online, sobald der Tagesupload frei ist; Lauf täglich 9:10 Uhr Wiener Zeit), `category_id` 27, `made_for_kids` false.
 - Titel unter 70 Zeichen, Muster „Ort Jahr: Du wachst … auf“. Beschreibung: 2 bis 3 Sätze, Frage an die Zuschauer, die Zeile „Bilder und Stimme sind mit KI erstellt.“, 3 Hashtags mit #Shorts.
 - Genau EIN Video je Lauf. Schlägt der Upload mit unklarem Ergebnis fehl, zuerst `get_action_history` prüfen, nie blind wiederholen.
 - Grenze: Im kostenlosen Windsor-Tarif geht nur 1 Upload pro Tag, der Zähler springt um Mitternacht Pazifikzeit zurück (9 Uhr in Wien). Die Meldung „daily YouTube upload limit“ ist kein Fehler: Folge bleibt auf `bereit` und kommt beim nächsten Lauf dran.
