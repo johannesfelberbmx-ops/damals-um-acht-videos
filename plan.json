@@ -83,5 +83,31 @@
    "encyclopedia-titanica.org (Musterung am Morgen, Abfahrt gegen 12 Uhr)",
    "networkrail.co.uk (zwei Sonderzüge ab London Waterloo)"
   ]
+ },
+ {
+  "folge": "florida_1969",
+  "status": "bereit",
+  "titel": "Florida 1969: Du wachst am Tag des Starts zum Mond auf",
+  "beschreibung": "16. Juli 1969, 8 Uhr früh in Florida. Rund eine Million Menschen warten auf den Start von Apollo 11, und drei Astronauten sitzen schon in der Rakete. Wärst du mitgeflogen? Schreib es in die Kommentare!\n\nBilder und Stimme sind mit KI erstellt.\n\n#Geschichte #Mondlandung #Shorts",
+  "tags": [
+   "Geschichte",
+   "Mondlandung",
+   "Apollo 11",
+   "1969",
+   "Saturn V",
+   "Raumfahrt",
+   "Damals um Acht"
+  ],
+  "video_id": null,
+  "publish_at": null,
+  "quellen": [
+   "nasa.gov, 50 Years Ago: The Journey to the Moon Begins (Start 9.32 Uhr, rund eine Million Zuschauer, über 500 Millionen vor dem Fernseher)",
+   "nasa.gov, EP-72 Log of Apollo 11 (Einstieg ab 6.54 Uhr, Start 9.32 Uhr, Umlaufbahn 9.44 Uhr, rund eine Million Zuschauer, erster Schritt 22.56 Uhr, Wasserung 24. Juli 12.51 Uhr)",
+   "nasa.gov, mission_pages/apollo/apollo11 (Umlaufbahn nach 12 Minuten, 363 Fuß = 110,6 m, Landung 16.17 Uhr, erster Schritt 22.56 Uhr, über eine halbe Milliarde Zuschauer)",
+   "nasa.gov, Apollo 11 Mission Overview (650 Millionen Fernsehzuschauer, Wasserung im Pazifik, 8 Tage 3 Stunden)",
+   "dlr.de (9.32 Uhr, rund eine Million Zuschauer, 111 m, Wasserung im Pazifik)",
+   "space.com (Einstieg gegen 6.45 Uhr, 363 Fuß, Umlaufbahn nach knapp 12 Minuten)",
+   "airandspace.si.edu (Start 9.32 Uhr, Landung 20. Juli 16.17 Uhr, erster Schritt 22.56 Uhr, Wasserung 24. Juli 12.51 Uhr)"
+  ]
  }
 ]

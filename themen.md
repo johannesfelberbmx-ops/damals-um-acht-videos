@@ -1,5 +1,4 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
-- Cape Kennedy 1969: Start zum Mond (16. Juli)
 - London 1666: der Große Brand (2. September)
 - Paris 1789: Sturm auf die Bastille (14. Juli)
 - Karibik 1492: Land in Sicht für Kolumbus (12. Oktober)
