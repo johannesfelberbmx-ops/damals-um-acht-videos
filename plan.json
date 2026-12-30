@@ -134,5 +134,33 @@
    "pepysdiary.com, Tagebuch von Samuel Pepys, 2. September 1666 (über 300 Häuser am Morgen, Boote, Befehl des Königs zum Abreißen, starker Wind)",
    "nationalarchives.gov.uk, Auszüge aus Pepys (über 300 Häuser, Boote, Befehl des Königs, Feuer schneller als der Abriss)"
   ]
+ },
+ {
+  "folge": "paris_1789",
+  "status": "bereit",
+  "titel": "Paris 1789: Du wachst am Tag des Sturms auf die Bastille auf",
+  "beschreibung": "14. Juli 1789, 8 Uhr früh in Paris. Das Brot ist teuer, die Menschen sind wütend und holen sich rund 30.000 Gewehre. Doch das Pulver liegt in der Bastille. Wärst du mitgelaufen oder zu Hause geblieben? Schreib es in die Kommentare!\n\nBilder und Stimme sind mit KI erstellt.\n\n#Geschichte #Paris #Shorts",
+  "tags": [
+   "Geschichte",
+   "Paris",
+   "Bastille",
+   "1789",
+   "Französische Revolution",
+   "Frankreich",
+   "Damals um Acht"
+  ],
+  "video_id": null,
+  "publish_at": null,
+  "quellen": [
+   "elysee.fr (am Morgen zu den Invalides, rund 30.000 Gewehre, Pulver fehlt, 13.30 Uhr erste Schüsse, fünf Kanonen ab etwa 15.30 Uhr, 17 Uhr Übergabe, sieben Gefangene, etwa hundert Tote, Nationalfeiertag seit 1880)",
+   "worldhistory.org (hoher Brotpreis, über 30.000 Musketen am Morgen, 250 Fässer Pulver, fünf Kanonen gegen 15 Uhr, sieben Gefangene, 97 Tote, Abriss)",
+   "alphahistory.com (rund 30.000 Gewehre, kaum Pulver, 250 Fässer, gegen 13.30 Uhr, 17 Uhr, sieben Gefangene, Abriss)",
+   "history.com (250 Fässer Pulver, weiße Fahne, sieben Gefangene, Abriss)",
+   "courses.lumenlearning.com (Unruhe wegen der Lebensmittelpreise, 250 Fässer, gegen 13.30 Uhr, 17 Uhr, sieben Gefangene)",
+   "wissen.de (17 Uhr, 98 Tote, sieben Gefangene)",
+   "thecollector.com (17 Uhr, 98 Tote, sieben Gefangene, Abriss durch Palloy)",
+   "universalis.fr (sieben Gefangene, Abriss bis 14. Juli 1790 beendet)",
+   "herodote.net (Nationalfeiertag seit 1880)"
+  ]
  }
 ]
