@@ -1,7 +1,7 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
+- Lakehurst 1937: die Landung der Hindenburg (6. Mai)
 - Gizeh um 2560 v. Chr.: Bau der Großen Pyramide
 - Rom 44 v. Chr.: die Iden des März
-- Lakehurst 1937: die Landung der Hindenburg (6. Mai)
 - San Francisco 1906: das Erdbeben (18. April)
 - Kitty Hawk 1903: der erste Motorflug (17. Dezember)
 - Lissabon 1755: das Erdbeben (1. November)

@@ -6,17 +6,16 @@ NACHT=[(0,(.01,.05,.10)),(.5,(.02,.13,.20)),(.72,(.06,.24,.30)),(1,(.04,.15,.2))
 ABEND=[(0,(.16,.16,.36)),(.40,(.52,.28,.42)),(.60,(.92,.46,.38)),(.74,(1,.72,.46)),(1,(.95,.7,.5))]
 TUERKIS=(.10,.62,.66); TIEF=(.03,.36,.48); SAND=(.96,.86,.66); PALM=(.14,.48,.32); STAMM=(.52,.36,.23); STROH=(.80,.62,.34); HOLZ=(.46,.28,.16); HAUT=(.66,.42,.27); HELL=(.91,.71,.57); BAUMW=(.97,.94,.86); KORALLE=(.93,.42,.32); GOLD=(.93,.72,.28); LAMP=(1,.82,.45); PERG=(.93,.83,.62); TINTE=(.36,.22,.14)
 spin=lambda a,b:(lambda t:a+(b-a)*ease(t/1.6))
+# Bild: welche Kulisse aus setup/draw die Szene benutzt (1 Dorf, 3 Seekarte und 4 Nachtwache sind derzeit ungenutzt)
+BILD=[2,0,5,6,7,8,9]
 SCENES=[
-dict(say=[("Du wachst in der Karibik auf. Es ist acht Uhr früh.",2,"Du wachst in der Karibik auf. Es ist 8 Uhr früh."),("Das Jahr: vierzehnhundertzweiundneunzig.",1,"Das Jahr 1492.")],txt=["Du wachst in der Karibik","auf. Es ist 8 Uhr früh.","Das Jahr: 1492"],hl=2,min=6,sfx=['wind']),
-dict(say=[("Deine Insel: Guanahani.",1),("Dein Volk lebt hier schon lange.",2)],txt=["Deine Insel: Guanahani.","Dein Volk lebt","hier schon lange."],hl=0,min=4.0,sfx=["wind"]),
-dict(say=[("Doch heute liegen drei fremde Schiffe vor dem Strand.",3)],txt=["Doch heute liegen","drei fremde Schiffe","vor dem Strand."],hl=1,min=4.0,sfx=["wind"]),
-dict(say=[("Vor zehn Wochen sind sie in Spanien gestartet.",3,"Vor 10 Wochen sind sie in Spanien gestartet.")],txt=["Vor zehn Wochen","sind sie in Spanien","gestartet."],hl=0,min=4.0),
-dict(say=[("Um zwei Uhr nachts hat ein Matrose Land gesehen.",3,"Um 2 Uhr nachts hat ein Matrose Land gesehen.")],txt=["Um 2 Uhr nachts","hat ein Matrose","Land gesehen."],hl=0,hours=lambda t:8-6*ease(t/1.6),min=4.0,sfx=['wind']),
-dict(say=[("Kolumbus geht an Land.",1),("Er nimmt die Insel für Spanien in Besitz.",2)],txt=["Kolumbus geht an Land.","Er nimmt die Insel","für Spanien in Besitz."],hl=2,hours=spin(2,8),min=5,sfx=['wind']),
-dict(say=[("Ihr bringt Papageien und Baumwolle.",2),("Er verschenkt Perlen.",1)],txt=["Ihr bringt Papageien","und Baumwolle.","Er verschenkt Perlen."],hl=2,min=4.4),
+dict(say=[("Drei fremde Schiffe liegen vor deiner Insel.",2),("Heute ändert sich alles.",1)],txt=["Drei fremde Schiffe","vor deiner Insel.","Heute ändert sich alles."],hl=0,min=4,sfx=['wind']),
+dict(say=[("Du wachst in der Karibik auf. Es ist acht Uhr früh, im Jahr vierzehnhundertzweiundneunzig.",3,"Du wachst in der Karibik auf. Es ist 8 Uhr früh im Jahr 1492.")],txt=["Du wachst in der Karibik","auf. Es ist 8 Uhr früh,","im Jahr 1492."],hl=2,min=4.5,sfx=['wind']),
+dict(say=[("Kolumbus geht an Land und nimmt die Insel für Spanien in Besitz.",3)],txt=["Kolumbus geht an Land","und nimmt die Insel","für Spanien in Besitz."],hl=2,min=4,sfx=['wind']),
+dict(say=[("Ihr bringt Papageien.",1),("Er verschenkt Perlen.",1)],txt=["Ihr bringt Papageien.","Er verschenkt Perlen."],hl=1,min=3.5),
 dict(say=[("Er glaubt, er sei in Asien.",1),("Doch bis Asien fehlt noch ein Ozean.",2)],txt=["Er glaubt, er sei in Asien.","Doch bis Asien fehlt","noch ein Ozean."],hl=0,min=5),
 dict(say=[("Keine vierzig Jahre später sind die Inseln fast leer.",2,"Keine 40 Jahre später sind die Inseln fast leer."),("Der Grund: Sklaverei und Krankheiten.",1)],txt=["Keine 40 Jahre später","sind die Inseln fast leer.","Sklaverei, Krankheiten."],hl=1,hours=19,min=5.6,sfx=['wind']),
-dict(say=[("Doch Nachfahren der Ureinwohner leben bis heute in der Karibik.",3)],txt=["Doch Nachfahren","der Ureinwohner leben","bis heute in der Karibik."],hl=2,min=4.4,sfx=['steps']),
+dict(say=[("Doch Nachfahren der Ureinwohner leben bis heute in der Karibik.",3)],txt=["Doch Nachfahren","der Ureinwohner leben","bis heute in der Karibik."],hl=2,min=4.2,sfx=['steps']),
 ]
 def rect(c,x,y,w,h,col=None,a=1):
     if col: c.set_source_rgba(*col,a)
@@ -180,6 +179,7 @@ def land(c,P,col,rand=TINTE,w=5):
     for k in range(n): a=P[k]; b=P[(k+1)%n]; m=((a[0]+b[0])/2,(a[1]+b[1])/2); c.curve_to(*a,*a,*m)
     c.close_path(); c.set_source_rgb(*col); c.fill_preserve(); c.set_source_rgb(*rand); c.set_line_width(w); c.stroke()
 def setup(i):
+    i=BILD[i]
     q=leer(); c=q.c
     if i==0:
         sky(c,W,H,MORGEN); glow(c,430,1330,460,(1,.95,.75),.9)
@@ -237,6 +237,7 @@ def setup(i):
         q.a=L(1300,H,st)
     return q
 def draw(q,i,t,p,c,F):
+    i=BILD[i]
     if i==0:
         wolken(c,t,(1010,1100),(1,.96,.92),.7); meer(c,1390,t,1640); strand(c,1590,t,amp=10); put(c,q.p,-110-30*p); palme(c,350,1640,430,t,.25,1); birds(c,t,6,1080,(.98,.97,.93),50)
         z=1+.10*p*p; c.translate(540,1300); c.scale(z,z); c.translate(-650,-1300); put(c,q.f); matte(c,215,1085,1440,190,t)
@@ -249,6 +250,7 @@ def draw(q,i,t,p,c,F):
         for k,(d,h) in enumerate(((0,56),(-18,36),(18,38))): c.set_source_rgb(*mix((1,.75,.3),(.95,.35,.15),k/2)); X=380+d-20*p; w=h*(1+.18*sin(t*11+k*2)); poly(c,[(X-14,1652),(X+4*sin(t*9+k),1652-w),(X+14,1652)])
         mensch(c,150,1720,330,1,ph=t,arm='ab'); mensch(c,1180-65*t,1760,340,2,ph=t*6,geh=True,dir=-1); mensch(c,560,1800,350,0,ph=t,arm='zeig' if t>1.6 else 'ab'); mensch(c,720,1790,210,3,ph=t*5,arm='hoch'); kreis(c,255,1716,46,(.62,.33,.20),1,.8); kreis(c,255,1688,34,(.32,.16,.10),1,.25)
     elif i==2:
+        z=1+.16*p; c.translate(540,1330); c.scale(z,z); c.translate(-540,-1330)   # Zoom auf die Schiffe
         wolken(c,t,(880,980)); meer(c,1330,t,1640); [schiff(c,x,y,s,t,False,.06,(.7,.85,.88),dr,k) for k,(x,y,s,dr) in enumerate(((165,1372,250,1),(880,1382,280,-1),(520,1420,390,1)))]
         c.set_source_rgba(1,1,1,.35); [rect(c,520-190+k*14,1428+k*7,380-28*k,3) for k in range(5)]; strand(c,1600,t); palme(c,-10,1760,760,t,.20,1); palme(c,1100,1740,680,t+2,-.16,4)
         for k,(x,y,s,a) in enumerate(((330,1800,350,'zeig'),(560,1760,320,'ab'),(690,1840,250,'zeig'),(840,1790,340,'hoch'))): mensch(c,x,y,s,k,ph=t*3+k,arm=a if t>.5+.3*k else 'ab')
@@ -284,7 +286,7 @@ def draw(q,i,t,p,c,F):
         wolken(c,t,(900,1000)); meer(c,1330,t,1600); schiff(c,600,1375,240,t,False,.12,(.7,.88,.9),1,2); strand(c,1560,t); palme(c,1120,1700,760,t,-.2,3)
         mensch(c,262,1680,320,1,ph=t*2); mensch(c,105,1830,450,3,ph=t,arm='vor',last='baumwolle'); hx,hy=mensch(c,410,1850,480,2,ph=t,arm='vor'); papagei(c,hx-8,hy-62+4*sin(t*3),120,t)
         spanier(c,1010,1720,350,3,ph=t,dir=-1); spanier(c,800,1850,490,0,ph=t,dir=-1,arm='vor',chef=True)
-        e=ease((t-2.6)/.6); a=.5+.5*e; cx,cy=800-.34*490,1850-.76*490; c.set_source_rgba(.4,.3,.3,.8*a); c.set_line_width(3); n=17
+        e=ease((t-1.7)/.5); a=.5+.5*e; cx,cy=800-.34*490,1850-.76*490; c.set_source_rgba(.4,.3,.3,.8*a); c.set_line_width(3); n=17
         for k in range(n): u=k/(n-1); x=cx-52+104*u; y=cy+6+(92+7*sin(t*4))*(1-(2*u-1)**2); kreis(c,x,y,10.5,[(.18,.50,.85),(.93,.32,.28),(.98,.80,.30),(.24,.70,.52)][k%4],a); kreis(c,x-3,y-3,3.4,(1,1,1),a)
         if e>0:
             for k in range(5): f=max(0,sin(t*4+k*1.7)); x=cx-70+k*35; y=cy+60+30*sin(k*2.3); c.set_source_rgba(1,1,.9,f*e); poly(c,[(x,y-22*f),(x+5,y-5),(x+22*f,y),(x+5,y+5),(x,y+22*f),(x-5,y+5),(x-22*f,y),(x-5,y-5)])

@@ -7,7 +7,7 @@ import numpy as np
 TTS=os.environ.get('DUA_TTS',os.path.expanduser('~/dua-tts')); FPS=30; R=44100
 def load(p):
     s=importlib.util.spec_from_file_location('folge',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-OUTRO=dict(say=[("Damals um Acht.",1),("In welchem Jahr wachst du morgen auf?",2)],txt=['','',''],min=5,outro=True,chord=(65.4,130.8,196,329.6,523.3))
+OUTRO=dict(say=[("Damals um Acht.",1),("In welchem Jahr wachst du morgen auf?",2)],txt=['','',''],min=4,outro=True,chord=(65.4,130.8,196,329.6,523.3))
 CH=[(55,110,164.8,220),(55,110,174.6,220),(58.3,116.5,174.6,233.1),(55,110,164.8,261.6),(49,98,146.8,233.1),(58.3,146.8,174.6,293.7)]
 def shade(c):
     g=C.LinearGradient(0,0,0,900); g.add_color_stop_rgba(0,*INK,.6); g.add_color_stop_rgba(.7,*INK,.35); g.add_color_stop_rgba(1,*INK,0); c.set_source(g); c.rectangle(0,0,W,900); c.fill()
@@ -31,7 +31,7 @@ class Film:
         RR=SO.OfflineRecognizer.from_whisper(encoder=w+'encoder.int8.onnx',decoder=w+'decoder.int8.onnx',tokens=w+'tokens.txt',language='de',tail_paddings=800)
         nm=lambda q:re.sub(r'[^a-zäöüß0-9 ]','',q.lower()).strip(); DUR=[];LS=[];clips=[];T=0;bad=[]
         for i,x0 in enumerate(s.sc):
-            p=.5; ls=[]; k=0
+            p=.5 if i else .15; ls=[]; k=0   # Szene 1 beginnt sofort
             for txt,n,*ref in x0['say']:
                 ref=ref[0] if ref else txt; best=None
                 for tr in range(9):
@@ -46,10 +46,10 @@ class Film:
                 ln=x0['txt'][k:k+n]; tot=sum(map(len,ln)) or 1; c=0
                 for u in ln: ls.append(round(p+D*c/tot-.08,2)); c+=len(u)
                 k+=n; np.save(f'{s.w}/c{len(clips)}.npy',x); clips.append(round(T+p,3)); p+=D+.4
-            d=math.ceil(max(x0.get('min',4),p+(1.3 if x0.get('outro') else .35))*FPS)/FPS; DUR.append(d); LS.append(ls); T+=d
+            d=math.ceil(max(x0.get('min',4),p+(.6 if x0.get('outro') else .35))*FPS)/FPS; DUR.append(d); LS.append(ls); T+=d
         s.J=dict(DUR=DUR,LS=LS,clips=clips,sr=sr); json.dump(s.J,open(s.w+'/time.json','w')); print(f'Laenge {T:.1f}s'); 
         if bad: print('UNDEUTLICH, Satz umformulieren oder Aussprache anders schreiben:',bad)
-        assert T<=59,'Zu lang fuer das Format: Text kuerzen'
+        assert T<=50,'Zu lang (Ziel 40 bis 45 s, hoechstens 50 s): Text kuerzen'
     def scene(s,i): return leer() if s.sc[i].get('outro') else s.m.setup(i)
     def frame(s,q,i,t,c):
         x=s.sc[i]; d=s.J['DUR'][i]; p=t/d; ls=s.J['LS'][i]
