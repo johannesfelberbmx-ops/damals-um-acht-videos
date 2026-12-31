@@ -1,5 +1,4 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
-- Karibik 1492: Land in Sicht für Kolumbus (12. Oktober)
 - Gizeh um 2560 v. Chr.: Bau der Großen Pyramide
 - Rom 44 v. Chr.: die Iden des März
 - Lakehurst 1937: die Landung der Hindenburg (6. Mai)
