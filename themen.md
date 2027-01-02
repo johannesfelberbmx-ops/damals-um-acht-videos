@@ -1,5 +1,4 @@
 # Offene Themen (oberstes zuerst, Erledigtes streichen)
-- Gizeh um 2560 v. Chr.: Bau der Großen Pyramide
 - Rom 44 v. Chr.: die Iden des März
 - San Francisco 1906: das Erdbeben (18. April)
 - Kitty Hawk 1903: der erste Motorflug (17. Dezember)
