@@ -25,8 +25,10 @@ class Film:
         else: s.J=dict(DUR=[max(5,x.get('min',4)) for x in s.sc],LS=[[.4+.9*k for k in range(3)] for _ in s.sc],clips=[])
         if len(s.J['DUR'])!=s.n: os.remove(f); s.__init__(path)
     def voice(s):
-        import sherpa_onnx as SO; from piper_tts import PiperVoice,SynthesisConfig
-        V=PiperVoice.load(TTS+'/vits-piper-de_DE-thorsten-high/de_DE-thorsten-high.onnx'); cf=SynthesisConfig(noise_scale=.6,noise_w_scale=.7,length_scale=1.18)
+        import sherpa_onnx as SO
+        m=TTS+'/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/'; mc=SO.OfflineTtsModelConfig(); mc.num_threads=2
+        mc.supertonic=SO.OfflineTtsSupertonicModelConfig(*[m+q for q in ('duration_predictor.int8.onnx','text_encoder.int8.onnx','vector_estimator.int8.onnx','vocoder.int8.onnx','tts.json','unicode_indexer.bin','voice.bin')])
+        V=SO.OfflineTts(SO.OfflineTtsConfig(model=mc)); cf=SO.GenerationConfig(); cf.sid=5; cf.num_steps=16; cf.speed=1.08; cf.extra={'lang':'de'}   # Stimme 5: vom Besitzer am 2.1.2027 gewaehlt
         w=TTS+'/sherpa-onnx-whisper-small/small-'
         RR=SO.OfflineRecognizer.from_whisper(encoder=w+'encoder.int8.onnx',decoder=w+'decoder.int8.onnx',tokens=w+'tokens.txt',language='de',tail_paddings=800)
         nm=lambda q:re.sub(r'[^a-zäöüß0-9 ]','',q.lower()).strip(); DUR=[];LS=[];clips=[];T=0;bad=[]
@@ -35,7 +37,7 @@ class Film:
             for txt,n,*ref in x0['say']:
                 ref=ref[0] if ref else txt; best=None
                 for tr in range(9):
-                    ch=list(V.synthesize(txt,cf)); sr=ch[0].sample_rate; x=np.concatenate([q.audio_float_array for q in ch]).astype(float)
+                    ch=V.generate(txt,cf); sr=ch.sample_rate; x=np.array(ch.samples,dtype=float)
                     z=np.where(abs(x)>.012)[0]; x=x[max(0,z[0]-2200):z[-1]+3000]; x[:200]*=np.linspace(0,1,200); x[-1200:]*=np.linspace(1,0,1200)
                     st=RR.create_stream(); st.set_option('max_tokens_per_second','20'); st.accept_waveform(sr,np.pad(x,sr//2).astype('f')); RR.decode_stream(st)
                     q=difflib.SequenceMatcher(None,nm(ref),nm(st.result.text)).ratio()

@@ -3,7 +3,7 @@
 Deutsche Geschichts-Shorts (1080x1920, Ziel 40 bis 45 s, höchstens 50 s). Jede Folge spielt ab 8 Uhr früh an einem Tag der Geschichte, in Du-Form. Alles ist selbst gezeichnet, kein fremdes Material.
 
 ## Ablauf
-1. `./setup.sh` (Schrift, Stimme „Thorsten“ CC0, Spracherkennung).
+1. `./setup.sh` (Schrift, Stimme Supertonic 3, Sprecher 5, vom Besitzer gewählt, Spracherkennung).
 2. In `plan.json` nachsehen, welche Folgen es gibt. Nächstes Thema aus `themen.md` nehmen (oberstes offenes) oder ein besseres, falls ein runder Jahrestag passt. Kein Thema zweimal.
 3. Recherche: jede Zahl, Uhrzeit und Behauptung braucht zwei seriöse Quellen (Museen, Unis, Lexika, große Medien). Unklares weglassen oder mit „rund“ kennzeichnen. Nichts erfinden, keine erfundenen Zitate. Quellen kommen in `plan.json`.
 4. `folgen/NAME_JAHR.py` schreiben, Muster: `folgen/karibik_1492.py` (neuer Aufbau mit Aufhänger); ältere Folgen nur für Motive. Bausteine in `kit/art.py`.
@@ -23,6 +23,7 @@ Deutsche Geschichts-Shorts (1080x1920, Ziel 40 bis 45 s, höchstens 50 s). Jede 
 - Farbwelt passend zur Folge wählen, damit sich die Videos unterscheiden.
 - SCENES-Felder: `say` [(gesprochen, Anzahl Bildzeilen, Vergleichstext mit Ziffern)], `txt` (1 bis 3 Zeilen), `hl` farbige Zeile, `min` Sekunden, `hours` Uhrzeit oder Funktion, `booms` Knall-Zeitpunkte, `sfx` aus rumble, rain, wind, hoofs, steps, bells.
 - Zahlen im gesprochenen Text ausschreiben.
+- Der gesprochene Text soll klingen wie erzählt: kurze, natürliche Sätze, Abwechslung im Rhythmus, keine Schriftsprache.
 
 ## Inhaltliche Grenzen
 - Keine drastische Gewalt, keine Verherrlichung, keine Hetze gegen Gruppen. Respektvoll bei Opfern.
